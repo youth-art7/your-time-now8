@@ -5,192 +5,182 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كلّه بجهدك - Ultra PRO</title>
 <style>
-/* ===== Variables ===== */
-:root {
-    --light-bg: #f0f3f5;
-    --light-color: #2c3e50;
-    --light-container: linear-gradient(145deg,#ffffff,#dff1f9);
-    --dark-bg: #1e1e2f;
-    --dark-color: #ecf0f1;
-    --dark-container: linear-gradient(145deg,#2c2c3e,#3a3a55);
+:root{
+    --light-bg:#f0f3f5; --light-color:#2c3e50; --light-container:linear-gradient(145deg,#ffffff,#dff1f9);
+    --dark-bg:#1e1e2f; --dark-color:#ecf0f1; --dark-container:linear-gradient(145deg,#2c2c3e,#3a3a55);
 }
-
-/* ===== Base ===== */
-body { font-family: 'Segoe UI', Tahoma, sans-serif; margin:0; padding:20px; background:var(--light-bg); color:var(--light-color); transition:0.5s; }
-body.dark { background:var(--dark-bg); color:var(--dark-color); }
-#container { max-width:900px; margin:20px auto; padding:25px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); background:var(--light-container); transition:0.5s; }
-body.dark #container { background:var(--dark-container); }
-
-/* ===== Headings ===== */
-h1,h2 { text-align:center; margin:0; }
-h2 { font-weight:normal; color:#7f8c8d; margin-bottom:20px; }
-
-/* ===== Inputs ===== */
-input[type="text"], input#searchWords { width:70%; padding:10px; font-size:16px; border-radius:6px; border:1px solid #ccc; margin-bottom:10px; transition:0.3s; }
-input:focus { border-color:#3498db; outline:none; box-shadow:0 0 5px rgba(52,152,219,0.5); }
-button { padding:10px 18px; font-size:16px; margin-left:10px; cursor:pointer; border:none; border-radius:6px; transition:0.2s; background:#3498db; color:#fff; }
-button:hover { background:#2980b9; transform: scale(1.05); }
-
-/* ===== Sections ===== */
-#videoSection, #wordsSection, #statsSection { margin-top:25px; }
-iframe { width:100%; aspect-ratio:16/9; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.2); }
-
-/* ===== Word Items ===== */
-#wordsList { margin-top:10px; max-height:300px; overflow-y:auto; padding-right:5px; }
-.wordItem { margin:5px 0; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-radius:8px; background: linear-gradient(270deg,#ecf0f1,#dff1f9); background-size:400% 400%; animation:gradientBG 3s ease infinite, fadeIn 0.5s; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
-.wordItem button { margin-left:10px; background:#e74c3c; transition:0.2s; }
-.wordItem button:hover { background:#c0392b; transform:scale(1.1); }
-
-/* ===== Animations ===== */
-@keyframes fadeIn { 0%{opacity:0; transform:translateY(-10px);} 100%{opacity:1; transform:translateY(0);} }
-@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
-
-/* ===== Stats Panel ===== */
-#statsSection { margin-top:30px; background:#ecf0f1; padding:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
-body.dark #statsSection { background:#2c2c3e; }
-#statsSection h3 { margin-top:0; }
-#statsSection p { margin:5px 0; }
+body{font-family:'Segoe UI',Tahoma,sans-serif;margin:0;padding:20px;background:var(--light-bg);color:var(--light-color);transition:0.5s;}
+body.dark{background:var(--dark-bg);color:var(--dark-color);}
+#container{max-width:900px;margin:20px auto;padding:25px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.15);background:var(--light-container);transition:0.5s;}
+body.dark #container{background:var(--dark-container);}
+h1,h2{text-align:center;margin:0;}
+h2{font-weight:normal;color:#7f8c8d;margin-bottom:20px;}
+input[type="text"],#wordInput,#searchWords{width:70%;padding:10px;font-size:16px;border-radius:6px;border:1px solid #ccc;margin-bottom:10px;transition:0.3s;}
+input:focus{border-color:#3498db;outline:none;box-shadow:0 0 5px rgba(52,152,219,0.5);}
+button{padding:10px 18px;font-size:16px;margin-left:10px;cursor:pointer;border:none;border-radius:6px;transition:0.2s;background:#3498db;color:#fff;}
+button:hover{background:#2980b9;transform:scale(1.05);}
+#videoSection,#wordsSection,#statsSection{margin-top:25px;}
+iframe{width:100%;aspect-ratio:16/9;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+#wordsList{margin-top:10px;max-height:300px;overflow-y:auto;padding-right:5px;}
+.wordItem{margin:5px 0;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:linear-gradient(270deg,#ecf0f1,#dff1f9);background-size:400% 400%;animation:gradientBG 3s ease infinite,fadeIn 0.5s;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+.wordItem button{margin-left:10px;background:#e74c3c;transition:0.2s;}
+.wordItem button:hover{background:#c0392b;transform:scale(1.1);}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(-10px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes gradientBG{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+#statsSection{margin-top:30px;background:#ecf0f1;padding:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+body.dark #statsSection{background:#2c2c3e;}
+#statsSection h3{margin-top:0;}
+#statsSection p{margin:5px 0;}
 </style>
 </head>
 <body>
-
 <div id="container">
-    <h1>كلّه بجهدك</h1>
-    <h2>Never Give Up — Ultra PRO Dashboard</h2>
+<h1>كلّه بجهدك</h1>
+<h2>Never Give Up — Ultra PRO Dashboard</h2>
 
-    <div id="inputSection">
-        <input type="text" id="youtubeURL" placeholder="الصق رابط الفيديو هنا...">
-        <button id="loadVideo">ابدأ التعلم</button>
-        <button id="themeToggle">تغيير الثيم</button>
-    </div>
+<div id="inputSection">
+<input type="text" id="youtubeURL" placeholder="الصق رابط الفيديو هنا...">
+<button id="loadVideo">ابدأ التعلم</button>
+<button id="themeToggle">تغيير الثيم</button>
+</div>
 
-    <div id="videoSection" style="display:none;">
-        <iframe id="youtubeVideo" allowfullscreen></iframe>
-        <div style="margin-top:12px;">
-            <button id="micBtn">🎤 ترجم كلمة</button>
-        </div>
-    </div>
+<div id="videoSection" style="display:none;">
+<iframe id="youtubeVideo" allowfullscreen></iframe>
+<div style="margin-top:12px;">
+<button id="micBtn">🎤 ترجم كلمة</button>
+</div>
+</div>
 
-    <div id="wordsSection" style="display:none;">
-        <input type="text" id="searchWords" placeholder="ابحث عن كلمة...">
-        <h3>قائمة الكلمات</h3>
-        <div id="wordsList"></div>
-        <div style="margin-top:12px;">
-            <button id="exportBtn">تصدير الكلمات</button>
-            <button id="importBtn">استيراد كلمات</button>
-            <input type="file" id="importFile" style="display:none;">
-        </div>
-    </div>
+<div id="wordsSection" style="display:none;">
+<input type="text" id="wordInput" placeholder="اكتب كلمة واضغط Enter...">
+<input type="text" id="searchWords" placeholder="ابحث عن كلمة...">
+<h3>قائمة الكلمات</h3>
+<div id="wordsList"></div>
+<div style="margin-top:12px;">
+<button id="exportBtn">تصدير الكلمات</button>
+<button id="importBtn">استيراد كلمات</button>
+<input type="file" id="importFile" style="display:none;">
+</div>
+</div>
 
-    <div id="statsSection" style="display:none;">
-        <h3>الإحصائيات</h3>
-        <p id="dailyCount">الكلمات اليوم: 0</p>
-        <p id="weeklyCount">الكلمات هذا الأسبوع: 0</p>
-        <p id="totalCount">إجمالي الكلمات: 0</p>
-    </div>
+<div id="statsSection" style="display:none;">
+<h3>الإحصائيات</h3>
+<p id="dailyCount">الكلمات اليوم: 0</p>
+<p id="weeklyCount">الكلمات هذا الأسبوع: 0</p>
+<p id="totalCount">إجمالي الكلمات: 0</p>
+</div>
 </div>
 
 <audio id="addSound" src="https://freesound.org/data/previews/341/341695_62466-lq.mp3"></audio>
 <audio id="deleteSound" src="https://freesound.org/data/previews/331/331912_3248244-lq.mp3"></audio>
 
 <script>
-let currentVideoID = "";
-let wordsData = {};
-function saveToLocal(){ localStorage.setItem('wordsData',JSON.stringify(wordsData)); }
-function loadFromLocal(){ let data=localStorage.getItem('wordsData'); if(data) wordsData=JSON.parse(data); }
+let currentVideoID="defaultVideo";
+let wordsData={};
+function saveToLocal(){localStorage.setItem('wordsData',JSON.stringify(wordsData));}
+function loadFromLocal(){let data=localStorage.getItem('wordsData');if(data) wordsData=JSON.parse(data);}
 loadFromLocal();
+if(!wordsData[currentVideoID]) wordsData[currentVideoID]=[];
 
-function getYouTubeID(url){ const regExp=/(?:youtube\.com.*(?:\?|&)v=|youtu\.be\/)([^&\n?#]+)/; const match=url.match(regExp); return match?match[1]:null; }
+// ===== Functions =====
+async function translateWord(word){
+try{
+const response=await fetch('https://libretranslate.de/translate',{
+method:'POST',
+body:JSON.stringify({q:word,source:'en',target:'ar'}),
+headers:{'Content-Type':'application/json'}
+});
+const data=await response.json();
+return data.translatedText;
+}catch(err){console.error(err);alert('حصل خطأ بالترجمة');return word;}
+}
 
 function updateStats(){
-    if(!wordsData[currentVideoID]) return;
-    const today=new Date().toLocaleDateString();
-    const weekStart=new Date(); weekStart.setDate(weekStart.getDate()-7);
-    const daily=wordsData[currentVideoID].filter(w=>w.date.split(',')[0]===today).length;
-    const weekly=wordsData[currentVideoID].filter(w=>new Date(w.date.split(',')[0])>=weekStart).length;
-    const total=wordsData[currentVideoID].length;
-    document.getElementById('dailyCount').textContent=`الكلمات اليوم: ${daily}`;
-    document.getElementById('weeklyCount').textContent=`الكلمات هذا الأسبوع: ${weekly}`;
-    document.getElementById('totalCount').textContent=`إجمالي الكلمات: ${total}`;
+if(!wordsData[currentVideoID]) return;
+const today=new Date().toLocaleDateString();
+const weekStart=new Date(); weekStart.setDate(weekStart.getDate()-7);
+const daily=wordsData[currentVideoID].filter(w=>w.date.split(',')[0]===today).length;
+const weekly=wordsData[currentVideoID].filter(w=>new Date(w.date.split(',')[0])>=weekStart).length;
+const total=wordsData[currentVideoID].length;
+document.getElementById('dailyCount').textContent=`الكلمات اليوم: ${daily}`;
+document.getElementById('weeklyCount').textContent=`الكلمات هذا الأسبوع: ${weekly}`;
+document.getElementById('totalCount').textContent=`إجمالي الكلمات: ${total}`;
 }
 
 function renderWords(filter=""){
-    let container=document.getElementById('wordsList'); container.innerHTML='';
-    if(!wordsData[currentVideoID]) return;
-    const addSound=document.getElementById('addSound');
-    wordsData[currentVideoID].forEach((item,index)=>{
-        if(item.word.includes(filter) || item.translation.includes(filter) || item.date.includes(filter)){
-            let div=document.createElement('div'); div.className='wordItem';
-            div.innerHTML=`<span>${item.word} — ${item.translation} <small style="color:#7f8c8d;">(${item.date})</small></span>`;
-            let delBtn=document.createElement('button'); delBtn.textContent='🗑️';
-            delBtn.onclick=()=>{ wordsData[currentVideoID].splice(index,1); saveToLocal(); renderWords(filter); document.getElementById('deleteSound').play(); updateStats(); };
-            div.appendChild(delBtn); container.appendChild(div); addSound.play();
-        }
-    });
-    updateStats();
-    document.getElementById('statsSection').style.display='block';
+const container=document.getElementById('wordsList');container.innerHTML='';
+if(!wordsData[currentVideoID]) return;
+const addSound=document.getElementById('addSound');
+wordsData[currentVideoID].forEach((item,index)=>{
+if(item.word.includes(filter)||item.translation.includes(filter)||item.date.includes(filter)){
+let div=document.createElement('div'); div.className='wordItem';
+div.innerHTML=`<span>${item.word} — ${item.translation} <small style="color:#7f8c8d;">(${item.date})</small></span>`;
+let delBtn=document.createElement('button'); delBtn.textContent='🗑️';
+delBtn.onclick=()=>{wordsData[currentVideoID].splice(index,1);saveToLocal();renderWords(filter);document.getElementById('deleteSound').play();updateStats();};
+div.appendChild(delBtn);container.appendChild(div);addSound.play();
+}});
+updateStats();document.getElementById('statsSection').style.display='block';
 }
 
+// ===== Events =====
 document.getElementById('loadVideo').addEventListener('click',()=>{
-    let url=document.getElementById('youtubeURL').value;
-    if(!url) return alert('الصق رابط الفيديو أولاً!');
-    let videoID=getYouTubeID(url);
-    if(!videoID) return alert('رابط غير صالح!');
-    currentVideoID=videoID;
-    document.getElementById('youtubeVideo').src=`https://www.youtube.com/embed/${videoID}?enablejsapi=1`;
-    document.getElementById('videoSection').style.display='block';
-    document.getElementById('wordsSection').style.display='block';
-    if(!wordsData[currentVideoID]) wordsData[currentVideoID]=[];
-    renderWords();
+let url=document.getElementById('youtubeURL').value;
+if(!url) return alert('الصق رابط الفيديو أولاً!');
+let videoID=url.split('v=')[1]?.split('&')[0];
+if(!videoID) return alert('رابط غير صالح!');
+currentVideoID=videoID;
+document.getElementById('youtubeVideo').src=`https://www.youtube.com/embed/${videoID}?enablejsapi=1`;
+document.getElementById('videoSection').style.display='block';
+document.getElementById('wordsSection').style.display='block';
+if(!wordsData[currentVideoID]) wordsData[currentVideoID]=[];
+renderWords();
 });
 
 document.getElementById('micBtn').addEventListener('click',()=>{
-    if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) return alert('الميكروفون غير مدعوم!');
-    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-    let recognition=new SpeechRecognition();
-    recognition.lang='en-US'; recognition.interimResults=false; recognition.maxAlternatives=1;
-    recognition.start();
-    recognition.onresult=async (event)=>{
-        let word=event.results[0][0].transcript.trim();
-        try{
-            let translation=await translateWord(word);
-            let date=new Date().toLocaleString();
-            wordsData[currentVideoID].push({word,translation,date});
-            saveToLocal(); renderWords(); updateStats();
-        }catch{ alert('حصل خطأ بالترجمة'); }
-    };
+if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) return alert('الميكروفون غير مدعوم!');
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=new SpeechRecognition();
+recognition.lang='en-US'; recognition.interimResults=false; recognition.maxAlternatives=1;
+recognition.start();
+recognition.onresult=async (event)=>{
+let word=event.results[0][0].transcript.trim();
+let translation=await translateWord(word);
+let date=new Date().toLocaleString();
+wordsData[currentVideoID].push({word,translation,date});
+saveToLocal(); renderWords(); updateStats();
+};
 });
 
-async function translateWord(word){
-    const apiKey="PUT_YOUR_API_KEY_HERE";
-    const url=`https://translation.googleapis.com/language/translate/v2?key=${apiKey}`;
-    const response=await fetch(url,{method:"POST",body:JSON.stringify({q:word,target:"ar"}),headers:{"Content-Type":"application/json"}});
-    const data=await response.json();
-    return data.data.translations[0].translatedText;
+// ===== Translate عند الضغط Enter في حقل الكتابة =====
+document.getElementById('wordInput').addEventListener('keypress',async function(e){
+if(e.key==='Enter'){
+let word=this.value.trim(); if(!word) return;
+let translation=await translateWord(word);
+let date=new Date().toLocaleString();
+wordsData[currentVideoID].push({word,translation,date});
+saveToLocal(); renderWords(); updateStats();
+this.value='';
 }
+});
 
-// Export/Import
+// ===== البحث =====
+document.getElementById('searchWords').addEventListener('input',(e)=>renderWords(e.target.value));
+
+// ===== Theme Toggle =====
+document.getElementById('themeToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');});
+
+// ===== Export/Import =====
 document.getElementById('exportBtn').addEventListener('click',()=>{
-    let dataStr="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(wordsData));
-    let dlAnchor=document.createElement('a'); dlAnchor.setAttribute("href",dataStr); dlAnchor.setAttribute("download","words.json"); dlAnchor.click();
+let dataStr="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(wordsData));
+let dlAnchor=document.createElement('a'); dlAnchor.setAttribute("href",dataStr);dlAnchor.setAttribute("download","words.json");dlAnchor.click();
 });
 document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change',(e)=>{
-    let file=e.target.files[0]; if(!file) return;
-    let reader=new FileReader();
-    reader.onload=function(evt){
-        try{ let imported=JSON.parse(evt.target.result); if(typeof imported==='object'){ wordsData=imported; renderWords(); saveToLocal(); updateStats(); } else alert('ملف غير صالح'); }catch{ alert('ملف غير صالح'); }
-    }; reader.readAsText(file);
-});
-
-// Search Filter
-document.getElementById('searchWords').addEventListener('input',(e)=>renderWords(e.target.value));
-
-// Theme Toggle
-document.getElementById('themeToggle').addEventListener('click',()=>{
-    document.body.classList.toggle('dark');
+let file=e.target.files[0]; if(!file) return;
+let reader=new FileReader();
+reader.onload=function(evt){try{let imported=JSON.parse(evt.target.result);if(typeof imported==='object'){wordsData=imported;renderWords();saveToLocal();updateStats();}else alert('ملف غير صالح');}catch{alert('ملف غير صالح');}};
+reader.readAsText(file);
 });
 </script>
-
 </body>
 </html>
